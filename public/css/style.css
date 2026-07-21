@@ -41,6 +41,12 @@ main {
   padding: 2rem;
 }
 
+.hero-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
 .hero h1 {
   margin-top: 0;
 }
@@ -86,6 +92,19 @@ main {
 .list p {
   margin: 0;
   color: #444;
+}
+
+.org-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.org-list img {
+  width: 90px;
+  height: 60px;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .site-footer {
