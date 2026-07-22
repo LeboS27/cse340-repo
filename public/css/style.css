@@ -94,6 +94,12 @@ main {
   color: #444;
 }
 
+.list p.meta {
+  margin-top: 0.4rem;
+  color: #777;
+  font-size: 0.9rem;
+}
+
 .org-list li {
   display: flex;
   align-items: center;

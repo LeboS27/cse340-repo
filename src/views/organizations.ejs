@@ -4,34 +4,15 @@
 <p>These are a few of the organizations partnered with Service Network.</p>
 
 <ul class="list org-list">
+  <% organizations.forEach(organization => { %>
   <li>
-    <img src="/images/org-green-future.svg" alt="Green Future Alliance logo">
+    <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
     <div>
-      <h2>Green Future Alliance</h2>
-      <p>A nonprofit focused on local environmental cleanup and tree planting efforts.</p>
+      <h2><%= organization.name %></h2>
+      <p><%= organization.description %></p>
     </div>
   </li>
-  <li>
-    <img src="/images/org-riverbend.svg" alt="Riverbend Literacy Project logo">
-    <div>
-      <h2>Riverbend Literacy Project</h2>
-      <p>Provides free tutoring and reading programs for kids in underserved neighborhoods.</p>
-    </div>
-  </li>
-  <li>
-    <img src="/images/org-helping-hands.svg" alt="Helping Hands Food Bank logo">
-    <div>
-      <h2>Helping Hands Food Bank</h2>
-      <p>Collects and distributes food to families facing food insecurity.</p>
-    </div>
-  </li>
-  <li>
-    <img src="/images/org-wellness.svg" alt="Community Wellness Center logo">
-    <div>
-      <h2>Community Wellness Center</h2>
-      <p>Offers free health screenings and wellness workshops to the community.</p>
-    </div>
-  </li>
+  <% }); %>
 </ul>
 
 <%- include('partials/footer') %>

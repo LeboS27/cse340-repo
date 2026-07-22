@@ -4,22 +4,11 @@
 <p>Browse projects by the kind of cause you're interested in.</p>
 
 <ul class="list">
+  <% categories.forEach(category => { %>
   <li>
-    <h2>Environmental</h2>
-    <p>Cleanups, conservation, and sustainability projects.</p>
+    <h2><%= category.name %></h2>
   </li>
-  <li>
-    <h2>Educational</h2>
-    <p>Tutoring, mentoring, and literacy programs.</p>
-  </li>
-  <li>
-    <h2>Community Service</h2>
-    <p>Food drives, shelters, and general community support.</p>
-  </li>
-  <li>
-    <h2>Health and Wellness</h2>
-    <p>Health fairs, fitness programs, and wellness outreach.</p>
-  </li>
+  <% }); %>
 </ul>
 
 <%- include('partials/footer') %>
