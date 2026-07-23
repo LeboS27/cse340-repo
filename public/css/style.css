@@ -89,6 +89,17 @@ main {
   font-size: 1.1rem;
 }
 
+.list h2 a,
+main p a {
+  color: #1f4b3f;
+  text-decoration: none;
+}
+
+.list h2 a:hover,
+main p a:hover {
+  text-decoration: underline;
+}
+
 .list p {
   margin: 0;
   color: #444;
@@ -111,6 +122,33 @@ main {
   height: 60px;
   border-radius: 6px;
   flex-shrink: 0;
+}
+
+.detail-logo {
+  width: 140px;
+  height: 90px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.tag {
+  background-color: #dcebe3;
+  color: #1f4b3f;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.tag:hover {
+  background-color: #c9dcd3;
 }
 
 .site-footer {

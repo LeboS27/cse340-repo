@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<h1><%= category.name %></h1>
+<p>Service projects in this category:</p>
+
+<ul class="list">
+  <% projects.forEach(project => { %>
+  <li>
+    <h2><a href="/project/<%= project.project_id %>"><%= project.title %></a></h2>
+    <p class="meta"><%= new Date(project.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></p>
+  </li>
+  <% }); %>
+</ul>
+
+<%- include('partials/footer') %>

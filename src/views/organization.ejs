@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+
+<img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo" class="detail-logo">
+<h1><%= organization.name %></h1>
+<p><%= organization.description %></p>
+<p class="meta">Contact: <%= organization.contact_email %></p>
+
+<%- include('partials/footer') %>

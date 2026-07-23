@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<h1><%= project.title %></h1>
+<p class="meta"><%= new Date(project.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %> &middot; <%= project.location %></p>
+<p>Hosted by <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
+<p><%= project.description %></p>
+
+<div class="tags">
+  <% categories.forEach(category => { %>
+  <a class="tag" href="/category/<%= category.category_id %>"><%= category.name %></a>
+  <% }); %>
+</div>
+
+<%- include('partials/footer') %>
