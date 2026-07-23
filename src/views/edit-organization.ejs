@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<h1>Edit Organization</h1>
+
+<form method="POST" action="/edit-organization/<%= organizationDetails.organization_id %>">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" maxlength="150" value="<%= organizationDetails.name %>" required>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="4" required><%= organizationDetails.description %></textarea>
+
+  <label for="contactEmail">Contact Email</label>
+  <input type="email" id="contactEmail" name="contactEmail" value="<%= organizationDetails.contact_email %>" required>
+
+  <label for="logoFilename">Logo Filename</label>
+  <input type="text" id="logoFilename" name="logoFilename" value="<%= organizationDetails.logo_filename %>" required>
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<%- include('partials/footer') %>

@@ -26,4 +26,25 @@ const getProjectDetails = async (id) => {
   return result.rows[0];
 };
 
-export { getUpcomingProjects, getProjectDetails };
+const createProject = async (title, description, location, date, organizationId) => {
+  const query = `
+    INSERT INTO project (title, description, location, date, organization_id)
+    VALUES ($1, $2, $3, $4, $5)
+    RETURNING project_id;
+  `;
+  const result = await db.query(query, [title, description, location, date, organizationId]);
+  return result.rows[0].project_id;
+};
+
+const updateProject = async (projectId, title, description, location, date, organizationId) => {
+  const query = `
+    UPDATE project
+    SET title = $1, description = $2, location = $3, date = $4, organization_id = $5
+    WHERE project_id = $6
+    RETURNING project_id;
+  `;
+  const result = await db.query(query, [title, description, location, date, organizationId, projectId]);
+  return result.rows[0];
+};
+
+export { getUpcomingProjects, getProjectDetails, createProject, updateProject };

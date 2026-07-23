@@ -1,11 +1,14 @@
 import { body, validationResult } from 'express-validator';
 import {
   getAllCategories,
-  getCategoryById,
+  getCategoryDetails,
+  getCategoriesByProject,
   getProjectsByCategory,
   createCategory,
-  updateCategory
+  updateCategory,
+  updateCategoryAssignments
 } from '../models/categories.js';
+import { getProjectDetails } from '../models/projects.js';
 
 const showCategoriesPage = async (req, res) => {
   const categories = await getAllCategories();
@@ -13,7 +16,7 @@ const showCategoriesPage = async (req, res) => {
 };
 
 const showCategoryDetailsPage = async (req, res, next) => {
-  const category = await getCategoryById(req.params.id);
+  const category = await getCategoryDetails(req.params.id);
   if (!category) {
     return next();
   }
@@ -44,15 +47,23 @@ const processNewCategoryForm = async (req, res) => {
   }
 
   const { name } = req.body;
-  const categoryId = await createCategory(name);
 
-  req.flash('success', 'Category added successfully!');
-  res.redirect(`/category/${categoryId}`);
+  try {
+    const categoryId = await createCategory(name);
+    req.flash('success', 'Category added successfully!');
+    res.redirect(`/category/${categoryId}`);
+  } catch (error) {
+    if (error.code === '23505') {
+      req.flash('error', 'A category with that name already exists.');
+      return res.redirect('/new-category');
+    }
+    throw error;
+  }
 };
 
 const showEditCategoryForm = async (req, res, next) => {
   const categoryId = req.params.id;
-  const category = await getCategoryById(categoryId);
+  const category = await getCategoryDetails(categoryId);
   if (!category) {
     return next();
   }
@@ -70,10 +81,43 @@ const processEditCategoryForm = async (req, res) => {
   }
 
   const { name } = req.body;
-  await updateCategory(categoryId, name);
 
-  req.flash('success', 'Category updated successfully!');
-  res.redirect(`/category/${categoryId}`);
+  try {
+    await updateCategory(categoryId, name);
+    req.flash('success', 'Category updated successfully!');
+    res.redirect(`/category/${categoryId}`);
+  } catch (error) {
+    if (error.code === '23505') {
+      req.flash('error', 'A category with that name already exists.');
+      return res.redirect(`/edit-category/${categoryId}`);
+    }
+    throw error;
+  }
+};
+
+const showAssignCategoriesPage = async (req, res, next) => {
+  const projectId = req.params.projectId;
+  const project = await getProjectDetails(projectId);
+  if (!project) {
+    return next();
+  }
+  const allCategories = await getAllCategories();
+  const assignedCategories = await getCategoriesByProject(projectId);
+  const assignedIds = assignedCategories.map((category) => category.category_id);
+  res.render('assign-categories', { title: 'Assign Categories', project, allCategories, assignedIds });
+};
+
+const processAssignCategories = async (req, res) => {
+  const projectId = req.params.projectId;
+  let categoryIds = req.body.categoryIds || [];
+  if (!Array.isArray(categoryIds)) {
+    categoryIds = [categoryIds];
+  }
+
+  await updateCategoryAssignments(projectId, categoryIds);
+
+  req.flash('success', 'Categories updated successfully!');
+  res.redirect(`/project/${projectId}`);
 };
 
 export {
@@ -83,5 +127,7 @@ export {
   showNewCategoryForm,
   processNewCategoryForm,
   showEditCategoryForm,
-  processEditCategoryForm
+  processEditCategoryForm,
+  showAssignCategoriesPage,
+  processAssignCategories
 };

@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<h1>Assign Categories</h1>
+<p>Choose categories for <strong><%= project.title %></strong>.</p>
+
+<form method="POST" action="/assign-categories/<%= project.project_id %>">
+  <% allCategories.forEach(category => { %>
+  <label class="checkbox-row">
+    <input type="checkbox" name="categoryIds" value="<%= category.category_id %>" <%= assignedIds.includes(category.category_id) ? 'checked' : '' %>>
+    <%= category.name %>
+  </label>
+  <% }); %>
+  <button type="submit">Save Categories</button>
+</form>
+
+<%- include('partials/footer') %>

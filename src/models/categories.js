@@ -6,7 +6,7 @@ const getAllCategories = async () => {
   return result.rows;
 };
 
-const getCategoryById = async (id) => {
+const getCategoryDetails = async (id) => {
   const query = `SELECT category_id, name FROM category WHERE category_id = $1;`;
   const result = await db.query(query, [id]);
   return result.rows[0];
@@ -56,11 +56,19 @@ const updateCategory = async (categoryId, name) => {
   return result.rows[0];
 };
 
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+  await db.query('DELETE FROM project_category WHERE project_id = $1', [projectId]);
+  for (const categoryId of categoryIds) {
+    await db.query('INSERT INTO project_category (project_id, category_id) VALUES ($1, $2)', [projectId, categoryId]);
+  }
+};
+
 export {
   getAllCategories,
-  getCategoryById,
+  getCategoryDetails,
   getCategoriesByProject,
   getProjectsByCategory,
   createCategory,
-  updateCategory
+  updateCategory,
+  updateCategoryAssignments
 };

@@ -166,11 +166,27 @@ form label {
   font-weight: bold;
 }
 
-form input[type="text"] {
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form textarea,
+form select {
   padding: 0.5rem;
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 1rem;
+  font-family: inherit;
+}
+
+form textarea {
+  resize: vertical;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
 }
 
 form button {
