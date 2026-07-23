@@ -7,7 +7,7 @@ CREATE TABLE organization (
   organization_id SERIAL PRIMARY KEY,
   name VARCHAR(150) NOT NULL,
   description TEXT NOT NULL,
-  contact_email VARCHAR(255) NOT NULL,
+  contact_email VARCHAR(255) NOT NULL UNIQUE,
   logo_filename VARCHAR(255) NOT NULL
 );
 
@@ -18,20 +18,20 @@ CREATE TABLE project (
   description TEXT NOT NULL,
   location VARCHAR(150) NOT NULL,
   date DATE NOT NULL,
-  FOREIGN KEY (organization_id) REFERENCES organization (organization_id)
+  FOREIGN KEY (organization_id) REFERENCES organization (organization_id) ON DELETE CASCADE
 );
 
 CREATE TABLE category (
   category_id SERIAL PRIMARY KEY,
-  name VARCHAR(100) NOT NULL
+  name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE project_category (
   project_id INTEGER NOT NULL,
   category_id INTEGER NOT NULL,
   PRIMARY KEY (project_id, category_id),
-  FOREIGN KEY (project_id) REFERENCES project (project_id),
-  FOREIGN KEY (category_id) REFERENCES category (category_id)
+  FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE,
+  FOREIGN KEY (category_id) REFERENCES category (category_id) ON DELETE CASCADE
 );
 
 INSERT INTO organization (name, description, contact_email, logo_filename) VALUES
