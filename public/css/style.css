@@ -204,6 +204,33 @@ form button:hover {
   background-color: #163a30;
 }
 
+.inline-form {
+  display: block;
+  max-width: none;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.link-button {
+  align-self: auto;
+  background: none;
+  color: #1f4b3f;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  background: none;
+  color: #163a30;
+}
+
 .alert {
   padding: 0.75rem 1rem;
   border-radius: 6px;

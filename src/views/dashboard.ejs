@@ -7,4 +7,22 @@
 <p><a href="/users">View registered users</a></p>
 <% } %>
 
+<h2>Projects You're Volunteering For</h2>
+<% if (volunteeredProjects.length === 0) { %>
+<p>You haven't signed up for any projects yet. <a href="/projects">Browse upcoming projects</a>.</p>
+<% } else { %>
+<ul class="list">
+  <% volunteeredProjects.forEach(project => { %>
+  <li>
+    <h2><a href="/project/<%= project.project_id %>"><%= project.title %></a></h2>
+    <p class="meta"><%= new Date(project.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></p>
+    <form class="inline-form" method="POST" action="/remove-volunteer/<%= project.project_id %>">
+      <input type="hidden" name="redirectTo" value="/dashboard">
+      <button type="submit" class="link-button">Remove</button>
+    </form>
+  </li>
+  <% }); %>
+</ul>
+<% } %>
+
 <%- include('partials/footer') %>

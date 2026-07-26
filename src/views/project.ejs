@@ -11,6 +11,20 @@
   <% }); %>
 </div>
 
+<% if (isLoggedIn) { %>
+  <% if (volunteering) { %>
+  <p>You are volunteering for this project.</p>
+  <form class="inline-form" method="POST" action="/remove-volunteer/<%= project.project_id %>">
+    <input type="hidden" name="redirectTo" value="/project/<%= project.project_id %>">
+    <button type="submit" class="link-button">Remove volunteering</button>
+  </form>
+  <% } else { %>
+  <form class="inline-form" method="POST" action="/add-volunteer/<%= project.project_id %>">
+    <button type="submit" class="link-button">Volunteer for this project</button>
+  </form>
+  <% } %>
+<% } %>
+
 <% if (user && user.role_name === 'admin') { %>
 <p>
   <a href="/edit-project/<%= project.project_id %>">Edit</a>

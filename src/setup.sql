@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS volunteer;
 DROP TABLE IF EXISTS project_category;
 DROP TABLE IF EXISTS project;
 DROP TABLE IF EXISTS category;
@@ -49,6 +50,14 @@ CREATE TABLE project_category (
   PRIMARY KEY (project_id, category_id),
   FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE,
   FOREIGN KEY (category_id) REFERENCES category (category_id) ON DELETE CASCADE
+);
+
+CREATE TABLE volunteer (
+  user_id INTEGER NOT NULL,
+  project_id INTEGER NOT NULL,
+  PRIMARY KEY (user_id, project_id),
+  FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+  FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE
 );
 
 INSERT INTO roles (role_name, role_description) VALUES
