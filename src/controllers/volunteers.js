@@ -7,7 +7,7 @@ const processAddVolunteer = async (req, res) => {
   await addVolunteer(userId, projectId);
 
   req.flash('success', 'You are now volunteering for this project!');
-  res.redirect(req.body.redirectTo || `/project/${projectId}`);
+  res.redirect((req.body && req.body.redirectTo) || `/project/${projectId}`);
 };
 
 const processRemoveVolunteer = async (req, res) => {
@@ -17,7 +17,7 @@ const processRemoveVolunteer = async (req, res) => {
   await removeVolunteer(userId, projectId);
 
   req.flash('success', 'You are no longer volunteering for this project.');
-  res.redirect(req.body.redirectTo || `/project/${projectId}`);
+  res.redirect((req.body && req.body.redirectTo) || `/project/${projectId}`);
 };
 
 export { processAddVolunteer, processRemoveVolunteer };
