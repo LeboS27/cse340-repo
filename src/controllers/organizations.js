@@ -5,6 +5,7 @@ import {
   createOrganization,
   updateOrganization
 } from '../models/organizations.js';
+import { getProjectsByOrganization } from '../models/projects.js';
 
 const showOrganizationsPage = async (req, res) => {
   const organizations = await getAllOrganizations();
@@ -16,7 +17,8 @@ const showOrganizationDetailsPage = async (req, res, next) => {
   if (!organizationDetails) {
     return next();
   }
-  res.render('organization', { title: organizationDetails.name, organizationDetails });
+  const projects = await getProjectsByOrganization(req.params.id);
+  res.render('organization', { title: organizationDetails.name, organizationDetails, projects });
 };
 
 const organizationValidation = [

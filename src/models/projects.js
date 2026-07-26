@@ -47,4 +47,15 @@ const updateProject = async (projectId, title, description, location, date, orga
   return result.rows[0];
 };
 
-export { getUpcomingProjects, getProjectDetails, createProject, updateProject };
+const getProjectsByOrganization = async (organizationId) => {
+  const query = `
+    SELECT project_id, title, description, location, date
+    FROM project
+    WHERE organization_id = $1
+    ORDER BY date ASC;
+  `;
+  const result = await db.query(query, [organizationId]);
+  return result.rows;
+};
+
+export { getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectsByOrganization };
