@@ -2,6 +2,23 @@ DROP TABLE IF EXISTS project_category;
 DROP TABLE IF EXISTS project;
 DROP TABLE IF EXISTS category;
 DROP TABLE IF EXISTS organization;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS roles;
+
+CREATE TABLE roles (
+  role_id SERIAL PRIMARY KEY,
+  role_name VARCHAR(50) UNIQUE NOT NULL,
+  role_description TEXT
+);
+
+CREATE TABLE users (
+  user_id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role_id INTEGER REFERENCES roles(role_id),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
 CREATE TABLE organization (
   organization_id SERIAL PRIMARY KEY,
@@ -33,6 +50,10 @@ CREATE TABLE project_category (
   FOREIGN KEY (project_id) REFERENCES project (project_id) ON DELETE CASCADE,
   FOREIGN KEY (category_id) REFERENCES category (category_id) ON DELETE CASCADE
 );
+
+INSERT INTO roles (role_name, role_description) VALUES
+('admin', 'Full administrative access to manage organizations, projects, and categories.'),
+('volunteer', 'Registered user who can sign up to volunteer for projects.');
 
 INSERT INTO organization (name, description, contact_email, logo_filename) VALUES
 ('Green Future Alliance', 'A nonprofit focused on local environmental cleanup and tree planting efforts.', 'contact@greenfuturealliance.org', 'org-green-future.svg'),

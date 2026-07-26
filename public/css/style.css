@@ -234,6 +234,30 @@ form button:hover {
   color: #274a70;
 }
 
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+  background-color: #f0f0ee;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
 .site-footer {
   text-align: center;
   padding: 1.5rem;

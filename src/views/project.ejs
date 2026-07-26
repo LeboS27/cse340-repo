@@ -11,10 +11,12 @@
   <% }); %>
 </div>
 
+<% if (user && user.role_name === 'admin') { %>
 <p>
   <a href="/edit-project/<%= project.project_id %>">Edit</a>
   &middot;
   <a href="/assign-categories/<%= project.project_id %>">Assign Categories</a>
 </p>
+<% } %>
 
 <%- include('partials/footer') %>

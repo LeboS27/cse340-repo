@@ -29,6 +29,16 @@ app.use(session({
 app.use(flash);
 app.use(express.urlencoded({ extended: true }));
 
+app.use((req, res, next) => {
+  res.locals.isLoggedIn = false;
+  res.locals.user = null;
+  if (req.session && req.session.user) {
+    res.locals.isLoggedIn = true;
+    res.locals.user = req.session.user;
+  }
+  next();
+});
+
 app.use(router);
 
 app.use((req, res, next) => {

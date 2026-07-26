@@ -2,13 +2,17 @@
 
 <h1>Categories</h1>
 <p>Browse projects by the kind of cause you're interested in.</p>
+<% if (user && user.role_name === 'admin') { %>
 <p><a href="/new-category">+ Add a new category</a></p>
+<% } %>
 
 <ul class="list">
   <% categories.forEach(category => { %>
   <li>
     <h2><a href="/category/<%= category.category_id %>"><%= category.name %></a></h2>
+    <% if (user && user.role_name === 'admin') { %>
     <p class="meta"><a href="/edit-category/<%= category.category_id %>">Edit</a></p>
+    <% } %>
   </li>
   <% }); %>
 </ul>

@@ -2,7 +2,9 @@
 
 <h1>Organizations</h1>
 <p>These are a few of the organizations partnered with Service Network.</p>
+<% if (user && user.role_name === 'admin') { %>
 <p><a href="/new-organization">+ Add a new organization</a></p>
+<% } %>
 
 <ul class="list org-list">
   <% organizations.forEach(organization => { %>
